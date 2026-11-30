@@ -1,6 +1,6 @@
 [English](#english) | [简体中文](#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)
 
-[![Github All Releases](https://img.shields.io/github/downloads/MeidoPromotionAssociation/COM3D2.JustAnotherTranslator.Plugin/total.svg)]() [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MeidoPromotionAssociation/COM3D2.JustAnotherTranslator.Plugin)
+[![Github All Releases](https://img.shields.io/github/downloads/MeidoPromotionAssociation/COM3D2.JustAnotherTranslator.Plugin/total.svg)]() [![Ask DeepWiki](https://img.shields.io/badge/Ask_DeepWiki-blue)](https://deepwiki.com/MeidoPromotionAssociation/COM3D2.JustAnotherTranslator.Plugin)
 
 # English
 
@@ -8,9 +8,7 @@
 
 Just Another COM3D2 Translator plugin, or JAT for short.
 
-Please join our Discord channel: [https://discord.gg/custommaid](https://discord.gg/custommaid)
-
-And report issues in the JAT sub-channel: [https://discord.com/channels/297072643797155840/1398579642599870564](https://discord.com/channels/297072643797155840/1398579642599870564)
+Welcome to the Custom Maid Server!  Discord channel: [https://discord.gg/custommaid](https://discord.gg/custommaid)
 
 You can also raise issues or start discussions in the Issues or Discussions tabs.
 
@@ -280,11 +278,7 @@ There are 4 main folders in the translation folder of the corresponding language
 
 只是另一个 COM3D2 翻译插件，JustAnotherTranslator，简称 JAT。
 
-请加入 Discord 频道：[https://discord.gg/custommaid](https://discord.gg/custommaid)
-
-并通过 JAT 子区反馈问题：[https://discord.com/channels/297072643797155840/1398579642599870564](https://discord.com/channels/297072643797155840/1398579642599870564)
-
-您也可以在 Issue 或 Discussions 中提出问题。
+欢迎加入 Custom Maid Server!  Discord 频道：[https://discord.gg/custommaid](https://discord.gg/custommaid)
 
 在您反馈问题时，请将插件日志等级调至 DEBUG，重启游戏后复现该问题，然后在提交时附上位于 `COM3D2\COM3D2x64_Data\output_log.txt` 的日志文件。
 

@@ -681,20 +681,44 @@ public static class UITextTranslateDangerPatch
         return termField?.GetValue(element) as string ?? string.Empty;
     }
 
+    private static readonly string[] TermMemberNames =
+    {
+        "termName",
+        "nameTerm",
+        "NameTerm",
+        "DocumentTerm"
+    };
+
+    private static readonly BindingFlags TermMemberBindingFlags =
+        BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic |
+        BindingFlags.GetField | BindingFlags.SetField | BindingFlags.GetProperty | BindingFlags.SetProperty;
+
+    /// <summary>
+    ///     按数据类型缓存解析出的 term 成员（PropertyInfo / FieldInfo）。
+    ///     不能直接对每个候选名调用 AccessTools.Property / AccessTools.Field：
+    ///     PhotoBGData / PhotoMotionData 只有 nameTerm，没有 termName，而 HarmonyX 在成员缺失时
+    ///     每次查找都会写 Warning（Property 和 Field 各一条）。照片模式下 PopupAndTabList 每次
+    ///     SetData/AddData 都会扫描全部条目，于是大量刷屏。
+    ///     这里对每种类型只解析一次，缺失的候选名直接跳过，之后只读缓存。
+    /// </summary>
+    private static readonly Dictionary<Type, MemberInfo[]> TermMemberCache =
+        new Dictionary<Type, MemberInfo[]>();
+
     private static string GetTermFromValueObject(object value)
     {
         if (value == null)
             return string.Empty;
 
-        foreach (var memberName in new[]
-                 {
-                     "termName",
-                     "nameTerm",
-                     "NameTerm",
-                     "DocumentTerm"
-                 })
+        foreach (var member in GetTermMembers(value.GetType()))
         {
-            var term = GetStringMember(value, memberName);
+            string term;
+            if (member is PropertyInfo property)
+                term = property.GetValue(value, null) as string;
+            else if (member is FieldInfo field)
+                term = field.GetValue(value) as string;
+            else
+                continue;
+
             if (!string.IsNullOrEmpty(term))
                 return term;
         }
@@ -702,18 +726,59 @@ public static class UITextTranslateDangerPatch
         return string.Empty;
     }
 
-    private static string GetStringMember(object value, string memberName)
+    private static MemberInfo[] GetTermMembers(Type type)
     {
-        var type = value.GetType();
-        var property = AccessTools.Property(type, memberName);
+        if (TermMemberCache.TryGetValue(type, out var members))
+            return members;
+
+        var found = new List<MemberInfo>();
+        foreach (var memberName in TermMemberNames)
+        {
+            var member = FindStringMember(type, memberName);
+            if (member != null)
+                found.Add(member);
+        }
+
+        members = found.ToArray();
+        TermMemberCache[type] = members;
+        return members;
+    }
+
+    private static MemberInfo FindStringMember(Type type, string memberName)
+    {
+        var property = FindProperty(type, memberName);
         if (property != null && property.PropertyType == typeof(string))
-            return property.GetValue(value, null) as string;
+            return property;
 
-        var field = AccessTools.Field(type, memberName);
+        var field = FindField(type, memberName);
         if (field != null && field.FieldType == typeof(string))
-            return field.GetValue(value) as string;
+            return field;
 
-        return string.Empty;
+        return null;
+    }
+
+    private static PropertyInfo FindProperty(Type type, string memberName)
+    {
+        for (var current = type; current != null; current = current.BaseType)
+        {
+            var property = current.GetProperty(memberName, TermMemberBindingFlags);
+            if (property != null)
+                return property;
+        }
+
+        return null;
+    }
+
+    private static FieldInfo FindField(Type type, string memberName)
+    {
+        for (var current = type; current != null; current = current.BaseType)
+        {
+            var field = current.GetField(memberName, TermMemberBindingFlags);
+            if (field != null)
+                return field;
+        }
+
+        return null;
     }
 
     #endregion

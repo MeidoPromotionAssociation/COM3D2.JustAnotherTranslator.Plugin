@@ -27,7 +27,7 @@ public class JustAnotherTranslator : BaseUnityPlugin
     // 程序集版本由 csproj 用同样的正则从这里推导，发版时只改这一处。
     // The single source of the version: BepInPlugin metadata and the in-game version read it,
     // and the csproj derives the assembly version from it with the same regex.
-    public const string PluginVersion = "0.5.8";
+    public const string PluginVersion = "0.5.9";
 
     public enum LyricSubtitleTypeEnum
     {
